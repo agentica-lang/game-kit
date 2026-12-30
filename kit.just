@@ -202,6 +202,9 @@ _pack GAME PROGRAM KIND ARCH OUT FEATURES="":
     least=$(printf '%s\n' "$needs" 0.8.0 | sort -V | tail -n 1)
     [ -n "$needs" ] && [ "$(printf '%s\n' "$least" "$has" | sort -V | head -n 1)" = "$least" ] ||
         { echo "{{micro}} is agentica-micro ${has:-of no version}: it takes $least or newer" >&2; exit 1; }
+    # Its recipes run Agentica: the one of the kit, and not that of the PATH or of the user.
+    # They put it in a shell command as it is, so a folder with a space needs its quotes.
+    export AGENTICA=$(printf %q "{{agentica}}")
     export MICRO_APP_RES=
     if [ -d "{{place}}icon" ]; then MICRO_APP_RES=$(realpath -- "{{place}}icon"); fi
     program=$(realpath -- "{{PROGRAM}}")
