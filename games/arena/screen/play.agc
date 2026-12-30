@@ -30,17 +30,12 @@ def run(stage: Stage, audio: Audio.Audio, controller: Fn[Pad.Reading]) -> Void
   blind = 0
   while true
     throws: List[Touch.Throw] = []
-    touched = false
     event = Canvas.event()
     while event != Event.Idle
       case event
         Event.Back -> return
-        Event.Down(id, x, y) ->
-          hands = Touch.down(hands, id, x, y, Canvas.width(), Canvas.height())
-          touched = true
-        Event.Move(id, x, y) ->
-          hands = Touch.move(hands, id, x, y)
-          touched = true
+        Event.Down(id, x, y) -> hands = Touch.down(hands, id, x, y, Canvas.width(), Canvas.height())
+        Event.Move(id, x, y) -> hands = Touch.move(hands, id, x, y)
         Event.Up(id, x, _) ->
           lifted = Touch.up(hands, id, x)
           hands = lifted.hands
@@ -51,8 +46,8 @@ def run(stage: Stage, audio: Audio.Audio, controller: Fn[Pad.Reading]) -> Void
       event = Canvas.event()
     end
 
-    pad = Pad.next_frame(pad, controller.call(), touched)
-    throws = throws.push(Pad.throw(pad))
+    pad = Pad.next_frame(pad, controller.call())
+    throws = throws.push(Pad.throw(pad, hands))
     now = Time.monotonic_ns()
     dt = [(now - last).to_f / 1000000000.0, LONGEST].min.unwrap!
     last = now
@@ -127,9 +122,6 @@ def draw(
 
   Sparks.draw_sparks(stage, cast, sparks)
   draw_bars(eye, world)
-  if not pad.leads
-    draw_stick(hands)
-  end
-
+  draw_stick(hands)
   draw_button(hands, robot)
 end

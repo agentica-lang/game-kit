@@ -10,8 +10,7 @@ import Touch from "../screen/touch"
 HERE = Point(x: 0.0, z: 0.0)
 RIGHT = Point(x: 1.0, z: 0.0)
 UP = Point(x: 0.0, z: -1.0)
-REST = Pad.Reading(connected: true)
-GONE = Pad.Reading()
+REST = Pad.Reading()
 SOUTH = 1
 SHOULDER = 32
 TRIGGER = 128
@@ -77,33 +76,21 @@ def test_the_controller_and_a_finger_at_once() -> Result[Void]
   pad = after([REST.with(left_y: -1.0)])
   try Test.eq(Pad.stick(pad, hands), UP)
   try Test.eq(Pad.aim(pad, hands), some(RIGHT))
+
+  # Both aim: the line, the trigger and the finger that lifts go the same way.
+  pad = after([REST.with(right_y: -1.0, buttons: TRIGGER)])
+  try Test.eq(Pad.aim(pad, hands), some(RIGHT))
+  try Test.eq(Pad.throw(pad, hands), Touch.Throw.Along(RIGHT))
   Test.eq(Touch.up(hands, 2, 800.0).throw, Touch.Throw.Along(RIGHT))
 end
 
-def test_the_last_one_used_leads() -> Result[Void]
-  walking = REST.with(left_x: 1.0)
-  pad = Pad.next_frame(Pad.new_pad(), REST, false)
-  try Test.assert(not pad.leads, "a controller at rest leads")
-  pad = Pad.next_frame(pad, walking, false)
-  try Test.assert(pad.leads, "a controller in use does not lead")
-  pad = Pad.next_frame(pad, walking, true)
-  try Test.assert(pad.leads, "a finger takes the lead from a stick that is out")
-  pad = Pad.next_frame(pad, REST, false)
-  try Test.assert(pad.leads, "it does not stay")
-  pad = Pad.next_frame(pad, REST, true)
-  try Test.assert(not pad.leads, "a finger does not lead")
-  pad = Pad.next_frame(pad, walking, true)
-  Test.assert(not pad.leads, "a controller takes the lead from a finger that moves")
-end
-
-# With both sticks out and a button down.
+# The host gives a place with no controller as one at rest.
 def test_a_controller_that_goes_away_stops_all() -> Result[Void]
   busy = REST.with(left_x: 1.0, right_x: 1.0, buttons: TRIGGER + ARROW_UP)
-  pad = after([busy, GONE])
+  pad = after([busy, REST])
   try Test.eq(Pad.stick(pad, Touch.Hands()), HERE)
   try Test.eq(Pad.aim(pad, Touch.Hands()), none)
-  try Test.assert(not pad.leads, "it leads when it is gone")
-  try Test.eq(throws([busy, GONE, GONE]), [Touch.Throw.Along(RIGHT)])
+  try Test.eq(throws([busy, REST, REST]), [Touch.Throw.Along(RIGHT)])
 
   world = Rules.step(Rules.new_world(), Pad.stick(after([busy]), Touch.Hands()), 0.02)
   try Test.assert(world.robot.moving, "it does not walk")
@@ -115,7 +102,7 @@ private
 def after(readings: List[Pad.Reading]) -> Pad.Pad
   pad = Pad.new_pad()
   for reading in readings
-    pad = Pad.next_frame(pad, reading, false)
+    pad = Pad.next_frame(pad, reading)
   end
 
   pad
@@ -125,8 +112,8 @@ def throws(readings: List[Pad.Reading]) -> List[Touch.Throw]
   pad = Pad.new_pad()
   found: List[Touch.Throw] = []
   for reading in readings
-    pad = Pad.next_frame(pad, reading, false)
-    found = found.push(Pad.throw(pad))
+    pad = Pad.next_frame(pad, reading)
+    found = found.push(Pad.throw(pad, Touch.Hands()))
   end
 
   found.select { |throw| throw != Touch.Throw.Nothing }

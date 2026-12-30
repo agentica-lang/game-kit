@@ -9,7 +9,7 @@ Pixels of a 2160x1080 screen at 2.625 for each dp, in landscape:
 
 Upright, on 1080x2160, the power is at 881 1959.
 
-With a game controller, the first one that is connected:
+With the game controller in place 0:
 
 | Control | What it does |
 |---|---|

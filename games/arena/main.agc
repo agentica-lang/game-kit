@@ -44,7 +44,6 @@ end
 # `micro`: with the next tag, the import from `pkg/micro/boards/android/gamepad`
 # takes its place.
 host module Gamepad
-  def connected(pad: Int) -> Bool
   def buttons(pad: Int) -> Int
   def axis(pad: Int, axis: Int) -> Float
 end
@@ -71,10 +70,9 @@ def stage(meshes: List[Scene.Mesh]) -> Stage
   )
 end
 
-# The first controller. It reads its buttons once, as that forgets the short presses.
+# The controller in place 0. It reads its buttons once, as that forgets the short presses.
 def reading() -> Pad.Reading
   Pad.Reading(
-    connected: Gamepad.connected(0),
     buttons: Gamepad.buttons(0),
     left_x: Gamepad.axis(0, 0),
     left_y: Gamepad.axis(0, 1),
