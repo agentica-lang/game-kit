@@ -1,0 +1,6 @@
+#!/bin/sh
+# The Agentica of AGENTICA_VERSION: the installed one, or else that of the PATH.
+read -r version _ <"$(dirname "$0")/../AGENTICA_VERSION"
+program=${AGENTICA_HOME:-$HOME/.local/share/agentica}/agentica-$version-linux-x86_64/bin/agentica
+[ -x "$program" ] || program=agentica
+exec "$program" "$@"

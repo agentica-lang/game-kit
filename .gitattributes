@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.agc linguist-language=Ruby
+*.png binary
+*.wav binary

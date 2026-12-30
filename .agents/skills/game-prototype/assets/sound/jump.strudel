@@ -1,0 +1,5 @@
+// A jump: one note that goes up, and a breath of air.
+setcpm(200)
+$: note("e5").s("square").penv(-14).pdecay(.13).lpf(3500).attack(.003).decay(.2).sustain(0).gain(.35)
+$: note("e5").s("triangle").penv(-14).pdecay(.13).attack(.003).decay(.22).sustain(0).gain(.8)
+$: s("white").bpf(2600).bpq(1).attack(.02).decay(.09).sustain(0).gain(.12)

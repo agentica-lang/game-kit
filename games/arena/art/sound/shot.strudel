@@ -1,0 +1,4 @@
+// A light shot of a toy: a tone that falls, and air.
+setcpm(260)
+$: note("c6").s("square").penv(-22).pdecay(.13).decay(.16).sustain(0).lpf(4200).gain(.45)
+$: s("white").hpf(3000).decay(.04).sustain(0).gain(.35)

@@ -1,0 +1,44 @@
+name: CI
+
+# `just verify` reads neither the skills nor the docs.
+on:
+  pull_request:
+    paths-ignore: ['.agents/**', '**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['.agents/**', '**.md']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3.1.0
+        with:
+          just-version: "1.21.0"
+
+      # AGENTICA_VERSION is the version and the sha256 of its Linux release.
+      - name: Install the pinned Agentica release
+        run: |
+          read -r version sha < AGENTICA_VERSION
+          name="agentica-$version-linux-x86_64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "https://github.com/agentica-lang/agentica/releases/download/$version/$name"
+          echo "$sha  $name" | sha256sum -c -
+          mkdir agentica
+          tar -xzf "$name" -C agentica --strip-components=1
+          echo "$PWD/agentica/bin" >> "$GITHUB_PATH"
+
+      - name: Verify
+        run: just verify

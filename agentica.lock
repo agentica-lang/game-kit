@@ -1,0 +1,110 @@
+version = 1
+
+[[package]]
+name = "animation"
+path = "packages/animation"
+override = true
+
+[[package]]
+name = "base64"
+git = "https://github.com/agentica-lang/packages"
+subdir = "base64"
+tag = "base64-0.1.0"
+commit = "c09571bddc03b8fbe14f3cb9337f7584373c7cdc"
+hash = "sha256:676ae4e3f5e64249061ad68773c52b6a403dbfbe4f48f8494c9b7d927e3f886f"
+
+[[package]]
+name = "camera-2d"
+path = "packages/camera-2d"
+override = true
+
+[[package]]
+name = "canvas"
+git = "https://github.com/agentica-lang/agentica-micro"
+subdir = "canvas"
+tag = "canvas-0.2.0"
+commit = "a889b880e77ecbdf6730a14f1bbab839c00c4a90"
+hash = "sha256:1d42cc017369d89f4cdcb5dccae6ba9c6937fa175726184e5530feaf9e9b4fc9"
+
+[[package]]
+name = "canvas-android"
+git = "https://github.com/agentica-lang/agentica-micro"
+subdir = "canvas-android"
+tag = "canvas-android-0.1.2"
+commit = "db5b59f78b571c6f546897780b7dcb073d22a1f8"
+hash = "sha256:766b700c07fdaa5d165d235d1e85b52c6b7cde602d8b7d39ff0beaf137c80776"
+
+[[package]]
+name = "collision-2d"
+path = "packages/collision-2d"
+override = true
+
+[[package]]
+name = "elm-loop"
+git = "https://github.com/agentica-lang/packages"
+subdir = "elm-loop"
+tag = "elm-loop-0.1.0"
+commit = "259fda47df9f05632168ed8229a07c5252947258"
+hash = "sha256:beb9705c5190a8d7317d24d72f403cbd431fb8d981a24da79e9bd64e591c3b59"
+
+[[package]]
+name = "game-loop"
+path = "packages/game-loop"
+override = true
+
+[[package]]
+name = "hud"
+path = "packages/hud"
+
+[[package]]
+name = "micro"
+git = "https://github.com/agentica-lang/agentica-micro"
+tag = "0.8.1"
+commit = "0272c627c69497068eda80825450793bbd862c4a"
+hash = "sha256:908130848efe2688fb86c29e16bd42c2f6ef8b39e5533270fef903ed56a02d0a"
+
+[[package]]
+name = "opening"
+path = "packages/opening"
+
+[[package]]
+name = "particles-2d"
+path = "packages/particles-2d"
+override = true
+
+[[package]]
+name = "pathfinding-2d"
+path = "packages/pathfinding-2d"
+
+[[package]]
+name = "sha1"
+git = "https://github.com/agentica-lang/packages"
+subdir = "sha1"
+tag = "sha1-0.1.0"
+commit = "c09571bddc03b8fbe14f3cb9337f7584373c7cdc"
+hash = "sha256:df4ab6eba17e83fc393e01030f4fbb8cc2e4c0cfd954cb1d7882cfabbcf901d2"
+
+[[package]]
+name = "sprites"
+path = "packages/sprites"
+
+[[package]]
+name = "tilemap"
+path = "packages/tilemap"
+override = true
+
+[[package]]
+name = "ui"
+git = "https://github.com/agentica-lang/packages"
+subdir = "ui"
+tag = "ui-0.1.0"
+commit = "975307a9d6a578b360478b91f1e41b5ecdcde71f"
+hash = "sha256:9b6bd6647abdce7a9e105d368c965cea3aa3a5be0c6dffce79d0cf52b736a21a"
+
+[[package]]
+name = "websocket-client-micro"
+git = "https://github.com/agentica-lang/packages"
+subdir = "websocket-client-micro"
+tag = "websocket-client-micro-0.1.0"
+commit = "cd12e57678fc88f708c00b60787d534ea1f3039a"
+hash = "sha256:f37f0a0903db87c039736ceb700a1c97499b5aed0d0471b12870423c2b328e9b"

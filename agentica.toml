@@ -1,0 +1,20 @@
+name = "game-kit"
+agentica = "0.50.1"
+
+# The packages are read in place: an edit is seen at once, with no tag.
+# `override`: micro still asks for its own published copies.
+[dependencies]
+micro = { git = "https://github.com/agentica-lang/agentica-micro", tag = "0.8.1" }
+animation = { path = "packages/animation", override = true }
+camera-2d = { path = "packages/camera-2d", override = true }
+collision-2d = { path = "packages/collision-2d", override = true }
+game-loop = { path = "packages/game-loop", override = true }
+hud = { path = "packages/hud" }
+opening = { path = "packages/opening" }
+particles-2d = { path = "packages/particles-2d", override = true }
+pathfinding-2d = { path = "packages/pathfinding-2d" }
+sprites = { path = "packages/sprites" }
+tilemap = { path = "packages/tilemap", override = true }
+
+[style]
+blank_line_after_end = true

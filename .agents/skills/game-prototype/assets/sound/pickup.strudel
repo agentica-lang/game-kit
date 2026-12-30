@@ -1,0 +1,4 @@
+// Something that is picked up: two notes, the second one higher and longer.
+setcpm(130)
+$: note("b5 e6 ~ ~ ~ ~").s("triangle").clip(5).attack(.002).decay("[.07 .3 .3 .3 .3 .3]").sustain(0).gain(.8)
+$: note("b5 e6 ~ ~ ~ ~").s("square").clip(5).attack(.002).decay("[.05 .14 .14 .14 .14 .14]").sustain(0).gain(.14)

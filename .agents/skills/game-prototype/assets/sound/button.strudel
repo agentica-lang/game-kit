@@ -1,0 +1,4 @@
+// A button: a short knock, and the snap of the finger.
+setcpm(500)
+$: note("g5").s("triangle").penv(9).pdecay(.015).attack(.001).decay(.06).sustain(0).gain(.8)
+$: s("white").hpf(2500).decay(.012).sustain(0).gain(.25)

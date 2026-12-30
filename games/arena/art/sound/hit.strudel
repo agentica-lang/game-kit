@@ -1,0 +1,5 @@
+// A blow on straw and wood.
+setcpm(240)
+$: note("e4").s("sine").penv(18).pdecay(.03).decay(.1).sustain(0).gain(.7)
+$: s("pink").bpf(1700).bpq(.8).decay(.09).sustain(0).gain(.9)
+$: s("white").hpf(2800).decay(.015).sustain(0).gain(.4)
