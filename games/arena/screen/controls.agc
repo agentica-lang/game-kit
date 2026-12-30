@@ -1,5 +1,5 @@
 # What goes over the arena: the stick, the button of the power and the bars.
-import {Canvas} from "pkg/micro/boards/android/canvas"
+import {Canvas} from "pkg/canvas/canvas"
 import Hud from "pkg/hud/hud"
 import Layout from "pkg/hud/layout"
 import {Point} from "../core/field"

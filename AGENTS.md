@@ -19,8 +19,8 @@ Before writing `.agc` code load two skills of the Agentica repository:
 
 - A package is pure: it imports no host module (`Canvas`, `Sound`, `Store`) and
   no other package. The game holds the glue. Only `packages/sprites` and
-  `packages/hud` draw and import `Canvas`: what they calculate is in a file with
-  no host, with tests.
+  `packages/hud` draw: they import `Canvas` from the package `canvas`, and what
+  they calculate is in a file with no host, with tests.
 - A game has its files by part: `core/` (rules, pure), `logic/`, `screen/`,
   `sound/`, and its programs beside them. The screen only reads the rules and
   sends orders. `tools/check_imports.agc` has what each part may import.
@@ -43,7 +43,8 @@ Before writing `.agc` code load two skills of the Agentica repository:
   `agentica.toml` and a row in `README.md`.
 - `AGENTICA_VERSION` is the version that builds the games. The VM of the `micro`
   tag must read its bytecode: the same format, from the version that
-  agentica-micro pins on. A new `micro` tag goes to the packages that draw too
+  agentica-micro pins on. `canvas` has the tag that `micro` takes it with: when a
+  new `micro` tag moves it, move it in the root and in the packages that draw
   (`agentica update` in the folder of each one).
 - Nothing here covers `smoke.sh`, `stress.sh` nor `just simulate`, and no example of
   their programs ships yet: try a change to them from a game that has them.

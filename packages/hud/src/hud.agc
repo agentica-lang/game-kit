@@ -1,7 +1,7 @@
 ## What goes over the game: buttons, panels, bars and the box of the end. One call
 ## draws each thing, in a box of `layout.agc` and with the skin of the game.
 
-import {Canvas} from "pkg/micro/boards/android/canvas"
+import {Canvas} from "pkg/canvas/canvas"
 import Layout from "layout"
 import {Box, Button, Card} from "layout"
 

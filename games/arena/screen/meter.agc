@@ -1,5 +1,5 @@
 # Frames a second and the work of a frame, which answer if 3D is fluid here.
-import {Canvas} from "pkg/micro/boards/android/canvas"
+import {Canvas} from "pkg/canvas/canvas"
 
 WINDOW_NS = 1000000000
 
