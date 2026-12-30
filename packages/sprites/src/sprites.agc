@@ -1,6 +1,6 @@
 ## Images with many cells of one size, and one call to draw a cell.
 
-import {Canvas} from "pkg/micro/boards/android/canvas"
+import {Canvas} from "pkg/canvas/canvas"
 import Cells from "cells"
 
 struct Sheet

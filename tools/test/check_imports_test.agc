@@ -4,6 +4,7 @@ import CheckImports from "../check_imports"
 import {Import, Source} from "../check_imports"
 
 CANVAS = "pkg/micro/boards/android/canvas"
+PACKAGE_CANVAS = "pkg/canvas/canvas"
 
 # The imports of a file, and what each failure says between `path:` and its
 # advice.
@@ -33,8 +34,12 @@ def test_verdicts() -> Result[Void]
     Row(path: "games/g/test/rules_test.agc", imports: ["../core/rules", "../screen/play"]),
     Row(
       path: "games/g/core/rules.agc",
-      imports: [CANVAS, "../screen/play"],
-      failures: ["1: a core file may not import Canvas", "2: a core file may not import screen"],
+      imports: [CANVAS, "../screen/play", PACKAGE_CANVAS],
+      failures: [
+        "1: a core file may not import Canvas",
+        "2: a core file may not import screen",
+        "3: a core file may not import Canvas",
+      ],
     ),
     # A package that draws brings the canvas with it.
     Row(path: "games/g/core/rules.agc", imports: ["pkg/hud/hud"], failures: ["1: a core file may not import drawing"]),
@@ -79,7 +84,7 @@ def test_verdicts() -> Result[Void]
     Row(path: "packages/a/test/a_test.agc", imports: ["../src/a"]),
     Row(
       path: "packages/sprites/src/sprites.agc",
-      imports: [CANVAS, "cells", "pkg/tilemap/tilemap"],
+      imports: [PACKAGE_CANVAS, "cells", "pkg/tilemap/tilemap"],
       hosts: ["Sound"],
       failures: ["3: a package file may not import packages", "1: a package file may not import Sound"],
     ),

@@ -185,7 +185,7 @@ end
 # may import. None for std/.
 def reach(path: String, spec: String) -> Optional[String]
   return none if spec.start_with?("std/")
-  return some(host_of(spec)) if spec.start_with?("pkg/micro/")
+  return some(host_of(spec)) if spec.start_with?("pkg/micro/") or spec.start_with?("pkg/canvas/")
   if spec.start_with?("pkg/")
     return some("drawing") if DRAWING.include?("packages/#{spec.split("/")[1]}")
     return some("packages")
@@ -199,7 +199,7 @@ def reach(path: String, spec: String) -> Optional[String]
   some(part_of("#{target}.agc").unwrap_or(target))
 end
 
-# The host module of a board file of micro: `.../canvas` is of Canvas.
+# The host module of a board file of micro or of the package canvas: `.../canvas` is of Canvas.
 def host_of(spec: String) -> String
   name = spec.split("/").last
   name.slice(0, 1).upcase + name.slice(1, name.length - 1)
