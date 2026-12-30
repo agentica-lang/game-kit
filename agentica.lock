@@ -57,6 +57,10 @@ name = "hud"
 path = "packages/hud"
 
 [[package]]
+name = "input"
+path = "packages/input"
+
+[[package]]
 name = "micro"
 git = "https://github.com/agentica-lang/agentica-micro"
 tag = "0.10.0"

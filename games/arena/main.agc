@@ -1,6 +1,7 @@
 import {Store} from "pkg/micro/boards/android/store"
 import Figures from "screen/figures"
 import {Part} from "screen/models"
+import Pad from "screen/pad"
 import Play from "screen/play"
 import {Eye, Place, Stage} from "screen/stage"
 import Audio from "sound/audio"
@@ -39,12 +40,21 @@ host module Scene
   ) -> Int
 end
 
+# A copy of `boards/android/gamepad.agc` of agentica-micro, newer than the tag of
+# `micro`: with the next tag, the import from `pkg/micro/boards/android/gamepad`
+# takes its place.
+host module Gamepad
+  def connected(pad: Int) -> Bool
+  def buttons(pad: Int) -> Int
+  def axis(pad: Int, axis: Int) -> Float
+end
+
 def main() -> Void
   start = Time.monotonic_ms()
   meshes = Figures.parts().map { |part| load(part) }
   puts("#{meshes.size} meshes in #{Time.monotonic_ms() - start} ms")
   Scene.light(-0.6, -1.6, -1.0, 0xFFB4B0A0, 0xFF6A6E80)
-  Play.run(stage(meshes), Audio.load())
+  Play.run(stage(meshes), Audio.load(), &reading)
 end
 
 # The assets come with the app: one that is not there is a fault of the build.
@@ -58,5 +68,17 @@ def stage(meshes: List[Scene.Mesh]) -> Stage
     part: ->(parent, mesh, at) {
       Scene.part(parent, meshes[mesh], at.x, at.y, at.z, at.yaw, at.pitch, at.roll, at.size, at.tint)
     },
+  )
+end
+
+# The first controller. It reads its buttons once, as that forgets the short presses.
+def reading() -> Pad.Reading
+  Pad.Reading(
+    connected: Gamepad.connected(0),
+    buttons: Gamepad.buttons(0),
+    left_x: Gamepad.axis(0, 0),
+    left_y: Gamepad.axis(0, 1),
+    right_x: Gamepad.axis(0, 2),
+    right_y: Gamepad.axis(0, 3),
   )
 end

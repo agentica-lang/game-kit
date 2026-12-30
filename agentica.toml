@@ -11,6 +11,7 @@ camera-2d = { path = "packages/camera-2d", override = true }
 collision-2d = { path = "packages/collision-2d", override = true }
 game-loop = { path = "packages/game-loop", override = true }
 hud = { path = "packages/hud" }
+input = { path = "packages/input" }
 opening = { path = "packages/opening" }
 particles-2d = { path = "packages/particles-2d", override = true }
 pathfinding-2d = { path = "packages/pathfinding-2d" }

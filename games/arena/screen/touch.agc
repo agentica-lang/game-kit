@@ -117,8 +117,7 @@ def pull(grip: Grip) -> Point
   long = Math.sqrt(dx * dx + dy * dy)
   return Point(x: 0.0, z: 0.0) if long < SLIP
 
-  strength = [long / STICK, 1.0].min.unwrap!
-  Field.plus(Point(x: 0.0, z: 0.0), Field.unit(Lens.way(dx, dy)).unwrap!, strength)
+  Lens.pull(dx, dy, [long / STICK, 1.0].min.unwrap!)
 end
 
 def holds?(grip: Optional[Grip], id: Int) -> Bool

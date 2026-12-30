@@ -23,6 +23,7 @@ have no versions of their own: a tag is of the whole repository.
 | [particles-2d](packages/particles-2d) | Particle pool and emitters |
 | [pathfinding-2d](packages/pathfinding-2d) | A* over a grid |
 | [tilemap](packages/tilemap) | Grid of tiles over an atlas |
+| [input](packages/input) | Buttons and sticks of a game controller, from one frame to the next |
 | [sprites](packages/sprites) | Draws a cell of an image: size, foot, tint, mirror, turn |
 | [hud](packages/hud) | Buttons, panels, bars and the box of the end, drawn and touched with the same boxes |
 | [opening](packages/opening) | The opening of the developer: a fuse, a snap and a name, while the game loads |
