@@ -1,4 +1,4 @@
-# The loop: the fingers, a step of the game and a frame.
+# The loop: the fingers and the controller, a step of the game and a frame.
 import {AndroidCanvas as Android, Canvas, Event} from "pkg/micro/boards/android/canvas"
 import Rules from "../core/rules"
 import Audio from "../sound/audio"
@@ -6,6 +6,7 @@ import {draw_bars, draw_button, draw_stick} from "controls"
 import Figures from "figures"
 import Lens from "lens"
 import Meter from "meter"
+import Pad from "pad"
 import Sparks from "sparks"
 import {Stage} from "stage"
 import Touch from "touch"
@@ -16,10 +17,12 @@ WHITE = 0xFFFFFFFF
 # The longest step of the game, in seconds: a slow frame does not jump.
 LONGEST = 0.05
 
-def run(stage: Stage, audio: Audio.Audio) -> Void
+# `controller` reads the host, once a frame.
+def run(stage: Stage, audio: Audio.Audio, controller: Fn[Pad.Reading]) -> Void
   cast = Figures.all()
   world = Rules.new_world()
   hands = Touch.Hands()
+  pad = Pad.new_pad()
   sparks: List[Sparks.Spark] = []
   last = Time.monotonic_ns()
   meter = Meter.Meter(since: last)
@@ -43,10 +46,12 @@ def run(stage: Stage, audio: Audio.Audio) -> Void
       event = Canvas.event()
     end
 
+    pad = Pad.next_frame(pad, controller.call())
+    throws = throws.push(Pad.throw(pad, hands))
     now = Time.monotonic_ns()
     dt = [(now - last).to_f / 1000000000.0, LONGEST].min.unwrap!
     last = now
-    world = Rules.step(world, Touch.stick(hands), dt)
+    world = Rules.step(world, Pad.stick(pad, hands), dt)
     for throw in throws
       world = thrown(world, throw)
     end
@@ -55,7 +60,7 @@ def run(stage: Stage, audio: Audio.Audio) -> Void
     Audio.play(audio, world.news, 0.94 + ((now / 1000) % 13).to_f / 100.0)
     Canvas.clear(SKY)
     if stage.ready.call()
-      draw(stage, cast, world, hands, sparks)
+      draw(stage, cast, world, hands, pad, sparks)
     else
       blind = blind + 1
       ask(blind)
@@ -93,13 +98,14 @@ def draw(
   cast: Figures.Figures,
   world: Rules.World,
   hands: Touch.Hands,
+  pad: Pad.Pad,
   sparks: List[Sparks.Spark],
 ) -> Void
   robot = world.robot
   eye = Lens.over(robot.at, Canvas.width(), Canvas.height())
   stage.camera.call(eye)
   draw_arena(stage, cast)
-  aim = Touch.aim(hands)
+  aim = Pad.aim(pad, hands)
   case aim
     some(way) -> draw_aim(stage, cast, robot.at, way)
     none -> nil

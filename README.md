@@ -23,6 +23,7 @@ have no versions of their own: a tag is of the whole repository.
 | [particles-2d](packages/particles-2d) | Particle pool and emitters |
 | [pathfinding-2d](packages/pathfinding-2d) | A* over a grid |
 | [tilemap](packages/tilemap) | Grid of tiles over an atlas |
+| [input](packages/input) | Buttons and sticks of a game controller, from one frame to the next |
 | [sprites](packages/sprites) | Draws a cell of an image: size, foot, tint, mirror, turn |
 | [hud](packages/hud) | Buttons, panels, bars and the box of the end, drawn and touched with the same boxes |
 | [opening](packages/opening) | The opening of the developer: a fuse, a snap and a name, while the game loads |
@@ -56,7 +57,8 @@ icon`. What they build is always called `game`: `build/game.apk`,
 
 The recipes are in `kit.just`. They need the Agentica of `AGENTICA_VERSION`.
 `apk`, `bundle`, `run`, `smoke` and `stress` also need a checkout of agentica-micro in
-`../agentica-micro` (or `MICRO_DIR`), 0.8.0 or newer, and its Android tools.
+`../agentica-micro` (or `MICRO_DIR`), 0.8.0 or newer and not older
+than the `micro` tag of `agentica.toml`, and its Android tools.
 
 Each game is its own app on the phone, with its own store. The file `app`, beside
 its `main.agc`, says what is not as in the second column,

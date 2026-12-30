@@ -9,6 +9,14 @@ Pixels of a 2160x1080 screen at 2.625 for each dp, in landscape:
 
 Upright, on 1080x2160, the power is at 881 1959.
 
+With the game controller in place 0:
+
+| Control | What it does |
+|---|---|
+| Left stick, or the arrows | Walks |
+| Right stick | Aims |
+| Right trigger, right shoulder or south (A of an Xbox one) | Shoots: along the aim, or at the nearest with the right stick at rest |
+
 The upper left corner has the frames a second, the work of a frame and the longest
 one of the last second. The log has the same line, once a second.
 

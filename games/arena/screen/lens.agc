@@ -44,6 +44,12 @@ end
 # shorter.
 def way(dx: Float, dy: Float) -> Point = Point(x: dx, z: dy / DOWN)
 
+# The same way with a length of `strength`.
+def pull(dx: Float, dy: Float, strength: Float) -> Point
+  here = Point(x: 0.0, z: 0.0)
+  Field.plus(here, Field.unit(way(dx, dy)).unwrap_or(here), strength)
+end
+
 private
 
 def kept(at: Float, edge: Float, half: Float) -> Float

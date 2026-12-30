@@ -1,6 +1,8 @@
+import {Gamepad} from "pkg/micro/boards/android/gamepad"
 import {Store} from "pkg/micro/boards/android/store"
 import Figures from "screen/figures"
 import {Part} from "screen/models"
+import Pad from "screen/pad"
 import Play from "screen/play"
 import {Eye, Place, Stage} from "screen/stage"
 import Audio from "sound/audio"
@@ -44,7 +46,7 @@ def main() -> Void
   meshes = Figures.parts().map { |part| load(part) }
   puts("#{meshes.size} meshes in #{Time.monotonic_ms() - start} ms")
   Scene.light(-0.6, -1.6, -1.0, 0xFFB4B0A0, 0xFF6A6E80)
-  Play.run(stage(meshes), Audio.load())
+  Play.run(stage(meshes), Audio.load(), &reading)
 end
 
 # The assets come with the app: one that is not there is a fault of the build.
@@ -58,5 +60,16 @@ def stage(meshes: List[Scene.Mesh]) -> Stage
     part: ->(parent, mesh, at) {
       Scene.part(parent, meshes[mesh], at.x, at.y, at.z, at.yaw, at.pitch, at.roll, at.size, at.tint)
     },
+  )
+end
+
+# The controller in place 0. It reads its buttons once, as that forgets the short presses.
+def reading() -> Pad.Reading
+  Pad.Reading(
+    buttons: Gamepad.buttons(0),
+    left_x: Gamepad.axis(0, 0),
+    left_y: Gamepad.axis(0, 1),
+    right_x: Gamepad.axis(0, 2),
+    right_y: Gamepad.axis(0, 3),
   )
 end
