@@ -4,7 +4,7 @@ agentica = "0.50.1"
 # The packages are read in place: an edit is seen at once, with no tag.
 # `override`: micro still asks for its own published copies.
 [dependencies]
-micro = { git = "https://github.com/agentica-lang/agentica-micro", tag = "0.10.0" }
+micro = { git = "https://github.com/agentica-lang/agentica-micro", tag = "0.11.0" }
 canvas = { git = "https://github.com/agentica-lang/agentica-micro", tag = "canvas-0.2.0", subdir = "canvas" }
 animation = { path = "packages/animation", override = true }
 camera-2d = { path = "packages/camera-2d", override = true }

@@ -63,9 +63,9 @@ path = "packages/input"
 [[package]]
 name = "micro"
 git = "https://github.com/agentica-lang/agentica-micro"
-tag = "0.10.0"
-commit = "01ba05ce6bc32df73f7f7e7e43f361f87cf9efdc"
-hash = "sha256:64ce4ae80b4011023b04b51da1710647c7f6279a6c5e5d969a6667ba2b3f3111"
+tag = "0.11.0"
+commit = "929431de7137a99c030d2f727cc80ac573d580e4"
+hash = "sha256:2ddec3c2261d46c90cdf1031af6aa85b5a3f629554c3a6e3fe80da686cf60104"
 
 [[package]]
 name = "opening"

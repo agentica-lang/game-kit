@@ -1,3 +1,4 @@
+import {Gamepad} from "pkg/micro/boards/android/gamepad"
 import {Store} from "pkg/micro/boards/android/store"
 import Figures from "screen/figures"
 import {Part} from "screen/models"
@@ -38,14 +39,6 @@ host module Scene
     size: Float,
     tint: Int,
   ) -> Int
-end
-
-# A copy of `boards/android/gamepad.agc` of agentica-micro, newer than the tag of
-# `micro`: with the next tag, the import from `pkg/micro/boards/android/gamepad`
-# takes its place.
-host module Gamepad
-  def buttons(pad: Int) -> Int
-  def axis(pad: Int, axis: Int) -> Float
 end
 
 def main() -> Void

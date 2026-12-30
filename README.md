@@ -57,7 +57,8 @@ icon`. What they build is always called `game`: `build/game.apk`,
 
 The recipes are in `kit.just`. They need the Agentica of `AGENTICA_VERSION`.
 `apk`, `bundle`, `run`, `smoke` and `stress` also need a checkout of agentica-micro in
-`../agentica-micro` (or `MICRO_DIR`), 0.8.0 or newer, and its Android tools.
+`../agentica-micro` (or `MICRO_DIR`), 0.8.0 or newer and not older
+than the `micro` tag of `agentica.toml`, and its Android tools.
 
 Each game is its own app on the phone, with its own store. The file `app`, beside
 its `main.agc`, says what is not as in the second column,
