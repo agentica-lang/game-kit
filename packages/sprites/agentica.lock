@@ -67,9 +67,9 @@ hash = "sha256:994111b3ee82b20ccdcefcf1e63a6cb19e980253cadb76715ca9132deb962e2c"
 [[package]]
 name = "micro"
 git = "https://github.com/agentica-lang/agentica-micro"
-tag = "0.8.1"
-commit = "0272c627c69497068eda80825450793bbd862c4a"
-hash = "sha256:908130848efe2688fb86c29e16bd42c2f6ef8b39e5533270fef903ed56a02d0a"
+tag = "0.10.0"
+commit = "01ba05ce6bc32df73f7f7e7e43f361f87cf9efdc"
+hash = "sha256:64ce4ae80b4011023b04b51da1710647c7f6279a6c5e5d969a6667ba2b3f3111"
 
 [[package]]
 name = "particles-2d"

@@ -177,6 +177,9 @@ positions of a game (buttons, places to touch) in its `docs/phone.md`. A
 drag is `phone shell input swipe 600 900 300 600 600` (from, to,
 milliseconds).
 
+To try a language on Android 13 or newer, change only that of the test app, then start it again:
+`phone shell cmd locale set-app-locales "$app" --user 0 --locales pt-BR`
+
 - The script takes the lock (`PHONE_LOCK`, by default `/tmp/game-kit-phone.lock`):
   never put another `flock` around it. The second one waits for the first, and it
   held the phone for 5 minutes. For a command of your own use `flock -o`, so that
